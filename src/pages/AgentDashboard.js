@@ -26,7 +26,7 @@ const AgentDashboard = ({ onLogout }) => {
     policyId: "",
   });
 
-  const [assignments, setAssignments] = useState([]);
+  const [, setAssignments] = useState([]);
 
 
   // ✅ Load data
@@ -34,6 +34,7 @@ const AgentDashboard = ({ onLogout }) => {
     loadData();
     loadAgentInfo();
     updateGreetingAndDate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ✅ Update greeting and date every minute
@@ -105,11 +106,10 @@ const AgentDashboard = ({ onLogout }) => {
     try {
       setLoading(true);
 
-      const [customersRes, policiesRes, assignmentsRes, claimsRes] = await Promise.all([
+      const [customersRes, policiesRes, assignmentsRes] = await Promise.all([
         api.get("/agent/customers"),
         api.get("/agent/policies"),
-        api.get("/agent/assignments"),
-        api.get("/claim/pending") // 👈 ONLY ADD THIS
+        api.get("/agent/assignments")
       ]);
 
       const assignmentMap = assignmentsRes.data.reduce((map, assignment) => {

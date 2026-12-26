@@ -8,7 +8,7 @@ import "./styles/form.css";
 
 function App() {
   const [activePage, setActivePage] = useState("login");
-  const [userRole, setUserRole] = useState("");
+  const [, setUserRole] = useState("");
 
   // ✅ Restore session on refresh (token OR auth supported)
   useEffect(() => {
